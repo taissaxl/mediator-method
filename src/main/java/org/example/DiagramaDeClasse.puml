@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+
+abstract class Pessoa {
+    - nome : String
+    - mediator : CentralAtendimentoMediator
+    + Pessoa(nome : String, mediator : CentralAtendimentoMediator)
+    + receberMensagem(mensagem : String) : String
+}
+
+class Cliente {
+    + Cliente()
+    + elogiarSecretario(msg : String) : String
+    + reclamarSecretario(msg : String) : String
+    + sugerirSecretario(msg : String) : String
+}
+
+class Secretario {
+    + Secretario(nome : String, mediator : CentralAtendimentoMediator)
+    + responderElogio(mensagem : String) : String
+    + responderReclamacao(mensagem : String) : String
+    + responderSugestao(mensagem : String) : String
+}
+
+class Tosador {
+    + Tosador(nome : String, mediator : CentralAtendimentoMediator)
+    + receberElogio(mensagem : String) : String
+    + receberReclamacao(mensagem : String) : String
+    + receberSugestao(mensagem : String) : String
+}
+
+interface CentralAtendimentoMediator {
+    + processarElogio(mensagem : String) : String
+    + processarReclamacao(mensagem : String) : String
+    + processarSugestao(mensagem : String) : String
+}
+
+class CentralAtendimentoPetshop {
+    - secretario : Secretario
+    + CentralAtendimentoPetshop()
+    + processarElogio(mensagem : String) : String
+    + processarReclamacao(mensagem : String) : String
+    + processarSugestao(mensagem : String) : String
+}
+
+class Petshop {
+    + main(args : String[]) : void
+}
+
+Cliente      --|> Pessoa
+Secretario   --|> Pessoa
+Tosador      --|> Pessoa
+
+Pessoa ..> CentralAtendimentoMediator
+
+CentralAtendimentoPetshop ..|> CentralAtendimentoMediator
+CentralAtendimentoPetshop "1" -- "1" Secretario
+
+Petshop ..> Cliente
+
+@enduml
